@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+/* ── 主题令牌 ────────────────────────────────────────────────
+   四套底色靠 html[data-theme] 切换，亮暗靠 html[data-bright] 抬亮。
+   层级只用面明度差 + 1px 描边，不加阴影、不加渐变、不加发光。
+   领域色退化成「角色名」（accent/cool/quiet/warm/plain），换主题时整组重配。
+   ──────────────────────────────────────────────────────────── */
+
+/* 1 薰衣草（默认）*/ 薰衣草：低彩度紫灰，B−R≈11
+:root,
+:root[data-theme="lavender"] {
+  --b-bar: #15131f;
+  --b-canvas: #1a1824;
+  --b-flow: #1e1c29;
+  --b-surface: #232131;
+  --b-float: #2a2739;
+  --b-arch: #17151f;
+  --b-ink: #e9e6f1;
+  --b-ink2: #aba6b9;
+  --b-ink3: #7d7889;
+  --b-line: rgba(200, 203, 230, 0.09);
+  --b-line2: rgba(200, 203, 230, 0.17);
+  --b-paper: #edeaf3;
+  --b-paperink: #292633;
+  --b-sel: rgba(169, 156, 201, 0.25);
+  --b-ring: rgba(232, 229, 239, 0.28);
+
+  --c-accent: #a99cc9;
+  --c-cool: #8fa5c4;
+  --c-quiet: #8aafb0;
+  --c-warm: #c39bb0;
+  --c-plain: #9d9aa8;
+}
+
+/* 2 暖橙：旧版暖中性，R−B≈8，纸感明显 */
+:root[data-theme="warm"] {
+  --b-bar: #17140f;
+  --b-canvas: #1b1813;
+  --b-flow: #1f1c16;
+  --b-surface: #24201a;
+  --b-float: #2b2620;
+  --b-arch: #191510;
+  --b-ink: #e8e2d6;
+  --b-ink2: #aea597;
+  --b-ink3: #807769;
+  --b-line: rgba(232, 220, 200, 0.09);
+  --b-line2: rgba(232, 220, 200, 0.17);
+  --b-paper: #efe9dc;
+  --b-paperink: #2a251d;
+  --b-sel: rgba(201, 169, 122, 0.28);
+  --b-ring: rgba(240, 232, 220, 0.28);
+
+  --c-accent: #c9a97a;
+  --c-cool: #93a6a3;
+  --c-quiet: #a5ab84;
+  --c-warm: #c08d78;
+  --c-plain: #9e968b;
+}
+
+/* 3 自然绿：夜林，G−R≈7，不发光 */
+:root[data-theme="green"] {
+  --b-bar: #101610;
+  --b-canvas: #141b15;
+  --b-flow: #182019;
+  --b-surface: #1c251e;
+  --b-float: #232d25;
+  --b-arch: #121913;
+  --b-ink: #e3eade;
+  --b-ink2: #a6b3a4;
+  --b-ink3: #79877b;
+  --b-line: rgba(198, 220, 200, 0.09);
+  --b-line2: rgba(198, 220, 200, 0.17);
+  --b-paper: #e9efe3;
+  --b-paperink: #232e24;
+  --b-sel: rgba(146, 177, 132, 0.28);
+  --b-ring: rgba(226, 236, 222, 0.28);
+
+  --c-accent: #92b184;
+  --c-cool: #86ab9e;
+  --c-quiet: #a9b87c;
+  --c-warm: #c2a98c;
+  --c-plain: #9aa39b;
+}
+
+/* 4 灰黑：中性无彩，R=G=B */
+:root[data-theme="graphite"] {
+  --b-bar: #121212;
+  --b-canvas: #161616;
+  --b-flow: #1a1a1a;
+  --b-surface: #1f1f1f;
+  --b-float: #262626;
+  --b-arch: #101010;
+  --b-ink: #e9e9e9;
+  --b-ink2: #ababab;
+  --b-ink3: #7d7d7d;
+  --b-line: rgba(230, 230, 230, 0.09);
+  --b-line2: rgba(230, 230, 230, 0.17);
+  --b-paper: #ededed;
+  --b-paperink: #252525;
+  --b-sel: rgba(150, 150, 150, 0.26);
+  --b-ring: rgba(235, 235, 235, 0.30);
+
+  --c-accent: #a9b0b8;
+  --c-cool: #8fa3b5;
+  --c-quiet: #96a9a4;
+  --c-warm: #b6a396;
+  --c-plain: #9c9c9c;
+}
+
+/* 统一映射：Tailwind 只认 --s-* 这一层 */
+:root {
+  --s-bar: var(--b-bar);
+  --s-canvas: var(--b-canvas);
+  --s-flow: var(--b-flow);
+  --s-surface: var(--b-surface);
+  --s-float: var(--b-float);
+  --s-arch: var(--b-arch);
+  --s-ink: var(--b-ink);
+  --s-ink2: var(--b-ink2);
+  --s-ink3: var(--b-ink3);
+  --s-line: var(--b-line);
+  --s-line-strong: var(--b-line2);
+  --s-paper: var(--b-paper);
+  --s-paperink: var(--b-paperink);
+  --s-sel: var(--b-sel);
+  --s-ring: var(--b-ring);
+}
+
+/* 夜读档：只抬面的明度和字的亮度，不改色相，也不改布局 */
+:root[data-bright="read"] {
+  --s-bar: color-mix(in srgb, var(--b-bar) 96.5%, #fff);
+  --s-canvas: color-mix(in srgb, var(--b-canvas) 96%, #fff);
+  --s-flow: color-mix(in srgb, var(--b-flow) 96%, #fff);
+  --s-surface: color-mix(in srgb, var(--b-surface) 95.5%, #fff);
+  --s-float: color-mix(in srgb, var(--b-float) 95%, #fff);
+  --s-arch: color-mix(in srgb, var(--b-arch) 96.5%, #fff);
+  --s-ink: color-mix(in srgb, var(--b-ink) 98.5%, #fff);
+  --s-ink2: color-mix(in srgb, var(--b-ink2) 96%, #fff);
+  --s-ink3: color-mix(in srgb, var(--b-ink3) 96%, #fff);
+  --s-line: color-mix(in srgb, var(--b-line) 92%, #fff);
+  --s-line-strong: color-mix(in srgb, var(--b-line2) 94%, #fff);
+}
+
+@theme inline {
+  --color-bar: var(--s-bar);
+  --color-canvas: var(--s-canvas);
+  --color-flow: var(--s-flow);
+  --color-surface: var(--s-surface);
+  --color-float: var(--s-float);
+  --color-arch: var(--s-arch);
+  --color-line: var(--s-line);
+  --color-line2: var(--s-line-strong);
+  --color-ink: var(--s-ink);
+  --color-ink2: var(--s-ink2);
+  --color-ink3: var(--s-ink3);
+
+  --color-accent: var(--c-accent);
+  --color-cool: var(--c-cool);
+  --color-quiet: var(--c-quiet);
+  --color-warm: var(--c-warm);
+  --color-plain: var(--c-plain);
+
+  --color-paper: var(--s-paper);
+  --color-paperink: var(--s-paperink);
+
+  --font-serif: "Songti SC", "Source Han Serif SC", "Source Han Serif CN",
+    "Noto Serif CJK SC", "SimSun", "宋体", "STSong", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--s-canvas);
+    color: var(--s-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--s-sel);
+  }
+
+  /* 细滚动条：不做浮夸滑块 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--s-line-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--s-line-strong);
+    border-radius: 2px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input,
+  textarea,
+  button {
+    font: inherit;
+  }
+  input,
+  textarea {
+    color: inherit;
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: inherit;
+  }
+}
+
+@layer components {
+  /* GitHub 式描边 pill：有描边，无填充 */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid var(--s-line-strong);
+    border-radius: 2px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--s-ink2);
+    white-space: nowrap;
+  }
+  /* Godot 式选中：2px 内描边，不做满屏高亮 */
+  .sel-ring {
+    box-shadow: inset 0 0 0 2px var(--s-ring);
+  }
+  .card-hover:hover {
+    background: color-mix(in srgb, var(--s-surface) 88%, #ffffff);
+  }
+  /* 完成后：默认只是变灰，删除线只在 hover 出现 */
+  .done-line {
+    text-decoration-line: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--s-ink3);
+  }
+}
+
+/* 动效只留三种，且尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.fade-in {
+  animation: nd-fade 150ms ease-out;
+}
+@keyframes nd-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 原生日期选择器的图标与内边距全部收掉，只保留点击区域 */
+input.dateblank::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+}
+input[type="date"] {
+  color-scheme: dark;
+}
