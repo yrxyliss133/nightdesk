@@ -222,7 +222,7 @@ export const parseQuickAdd = (raw: string, db: DB): Parsed => {
   }
 }
 
-/* ── 示例数据：贴着你的三个真实项目 ── */
+/* ── 示例数据：虚构人物的一天，覆盖多类事务，不指向任何真实项目 ── */
 export const seed = (): DB => {
   const t = today()
   const mk = (
@@ -246,155 +246,141 @@ export const seed = (): DB => {
 
   return {
     areas: [
-      { id: 'a1', name: '写作', color: 'accent' },
-      { id: 'a2', name: '项目', color: 'cool' },
-      { id: 'a3', name: '学习', color: 'quiet' },
-      { id: 'a4', name: '线上', color: 'warm' },
-      { id: 'a5', name: '生活', color: 'plain' },
+      { id: 'a1', name: '工作', color: 'cool' },
+      { id: 'a2', name: '学习', color: 'quiet' },
+      { id: 'a3', name: '家庭', color: 'warm' },
+      { id: 'a4', name: '健康', color: 'plain' },
+      { id: 'a5', name: '兴趣', color: 'accent' },
     ],
     projects: [
-      { id: 'p1', areaId: 'a1', name: '夜行记·长篇', cadence: 7 },
-      { id: 'p2', areaId: 'a2', name: 'LITTE 引擎', cadence: 30 },
-      { id: 'p3', areaId: 'a2', name: '幕间 mujian-ui', cadence: 30 },
-      { id: 'p4', areaId: 'a3', name: '技术书精读', cadence: 7 },
-      { id: 'p5', areaId: 'a3', name: '英语长文', cadence: 7 },
-      { id: 'p6', areaId: 'a4', name: '证件事务', cadence: 90 },
-      { id: 'p7', areaId: 'a5', name: '家里杂事', cadence: 30 },
+      { id: 'p1', areaId: 'a1', name: '季度汇报', cadence: 7 },
+      { id: 'p2', areaId: 'a1', name: '客户对接', cadence: 14 },
+      { id: 'p3', areaId: 'a2', name: '数据分析课', cadence: 7 },
+      { id: 'p4', areaId: 'a3', name: '搬家准备', cadence: 30 },
+      { id: 'p5', areaId: 'a3', name: '猫', cadence: 7 },
+      { id: 'p6', areaId: 'a4', name: '体检与运动', cadence: 14 },
+      { id: 'p7', areaId: 'a5', name: '阳台木工', cadence: 30 },
     ],
     cards: [
       mk(
-        '云服务器续费（3 天后到期）',
-        'p6',
-        'active',
-        t,
-        '到期日写进标题，别指望日历提醒。\n续一年，先把快照打一份再操作。',
-        '10m',
-      ),
-      mk(
-        '编译器短指令：file / log 的别名表',
-        'p2',
-        'active',
-        t,
-        'file → touch，log → cat。别名表放配置文件，不要硬编码进编译器。\n前缀符号先定：@ 变量 / # 指令 / ? 条件。',
-        '2h',
-      ),
-      mk(
-        '技术书第 4 章：光栅化，读完做一页笔记',
-        'p4',
-        'active',
-        t,
-        '只读 40 分钟，超时就停。\n笔记只写「我原来想错了什么」，不抄书。',
-        '40m',
-      ),
-      mk(
-        '第三章：让主角第一次看见那座塔',
+        'Q3 汇报：三个渠道的留存曲线合成一页',
         'p1',
         'active',
         t,
-        '塔不要写成地标，写成一个他一直绕开的方向。\n先从气味入手：铁锈、湿纸、旧报纸的霉。\n\n他绕了三圈才承认自己在找入口。',
-        '45m',
+        '别放全部指标，只留三条能解释的曲线。\n结论先写，数据后置；图下不写标题，标题写论断。',
+        '1h10m',
       ),
       mk(
-        'canvas 缩放状态持久化',
+        '给青柚那边回一封确认邮件',
+        'p2',
+        'active',
+        t,
+        '确认交付日期和对接人，别在群里回，走邮件。\n抄送只留两个真正要动的人。',
+        '20m',
+      ),
+      mk(
+        '找搬家公司，问清楼层费和超重费',
+        'p4',
+        'active',
+        t,
+        '三家里挑两家上门看，别只看报价单。\n要问：有没有电梯、几楼、钢琴和大件怎么算。',
+        '15m',
+      ),
+      mk(
+        '第 4 周作业：同一份数据做两种分组对比',
         'p3',
         'active',
         addDays(2),
-        '位置和缩放都存进 IndexedDB，key 用 projectId + nodeId。\n重进时如果节点在视口外，自动 fit 一次。',
-        '1h20m',
+        '只写一种也能交，但要写清为什么选这个分组、差别到底在哪。',
+        '50m',
       ),
       mk(
-        '英语长文：这周 3 篇归档，生词合并成一张表',
-        'p5',
-        'backlog',
-        addDays(3),
-        '不背单词，只挑「反复出现但我读不顺」的几个。',
-      ),
-      mk(
-        '重排第二章的时间线',
-        'p1',
-        'backlog',
-        addDays(4),
-        '现在倒叙太挤了。考虑把雨夜那场拆成两段，中间插一段白天的空镜。',
-      ),
-      mk(
-        '身份证到期前换证预约',
+        '预约周六上午体检，记得空腹',
         'p6',
-        'backlog',
-        addDays(12),
-        '要拍照、带旧证、提前在政务平台约号。\n窗口只有工作日，挑一个下午。',
-      ),
-      mk(
-        '换床单 + 买洗衣液',
-        'p7',
-        'backlog',
-        addDays(6),
+        'active',
+        addDays(3),
+        '前一晚 8 点后不进食，水可以喝。\n带医保卡和一张纸记要问医生的问题。',
         '',
       ),
       mk(
-        '连线结构树列表（Scratch 积木式）',
-        'p3',
+        '带麻薯去打第三针',
+        'p5',
+        'backlog',
+        addDays(4),
+        '打完在诊所待 30 分钟再走，回家观察两天精神。',
+      ),
+      mk(
+        '给书架补两块隔板（松木 18mm）',
+        'p7',
+        'backlog',
+        addDays(6),
+        '先量三遍层高再买料，上次多买了半张板还堆在阳台。',
+      ),
+      mk(
+        '清一遍上半年会议纪要里的待办残渣',
+        'p1',
         'backlog',
         addDays(9),
-        '要能一眼看出结构，而不是在乱线里找线。先做只读版，能点选节点跳转就行。',
+        '只留还能执行的，其余直接删。删之前把要留的抄进这里，别留原文。',
       ),
       mk(
-        '线性代数：把特征值那节重新过一遍',
-        'p4',
-        'stalled',
-        addDays(-12),
-        '停了两周。不是看不懂，是不想承认之前囫囵吞过去了。\n先放着，别催。',
-      ),
-      mk(
-        '父亲那段对话暂时写不动',
-        'p1',
-        'stalled',
-        addDays(-9),
-        '写到一半卡住。不是没想法，是不敢往下写。',
-      ),
-      mk(
-        '额度规则写进 README（2520 / 360 / 15）',
-        'p2',
-        'done',
-        addDays(-6),
-        '七天 2520，每天上限 360，每小时恢复 15。写完贴在 README 顶部。',
-      ),
-      mk(
-        '退订两个不用的订阅服务',
+        '把储物间的纸箱按房间标号',
         null,
         'backlog',
         null,
-        '一个是去年试用转正扣费的，先查扣款记录再退。',
+        '标号写到侧面不是顶面，堆起来才看得见。',
       ),
       mk(
-        '想一个更贴「夜」的软件名字',
-        null,
-        'active',
-        t,
-        '夜案 / 灯下 / 更漏 / 夜航。\n夜案最好，案是案头，也是案子。',
+        '统计课：假设检验那节重看一遍',
+        'p3',
+        'stalled',
+        addDays(-11),
+        '停了两周。不是看不懂，是不想承认当时囫囵吞过去了。\n先放着，别催。',
       ),
       mk(
-        '旧稿：关于「塔」的三个开头',
+        '那把没做完的椅子',
+        'p7',
+        'stalled',
+        addDays(-8),
+        '榫卯开错两毫米，一想到要重开就不想动。\n也许接受这一点，改成矮凳更好收。',
+      ),
+      mk(
+        '步数目标从 6000 调到 8000',
+        'p6',
+        'done',
+        addDays(-5),
+        '只改工作日，周末不设目标。',
+      ),
+      mk(
+        '换掉厨房那只漏水的龙头',
+        'p4',
+        'done',
+        addDays(-2),
+        '',
+      ),
+      mk(
+        '去年的年度总结（归档留底）',
         'p1',
         'archived',
         null,
-        '三个开头都写崩了，留着当碎片，不再改了。',
+        '留着当模板，结构比内容有用，不再改。',
       ),
     ],
     materials: [
       {
         id: uid(),
-        text: '待办不要超过一屏。超了就说明该归档，而不是该加班。',
+        text: '清单不要超过一屏。超了说明该归档，不是该加班。',
         createdAt: t,
       },
       {
         id: uid(),
-        text: '「他绕了三圈才承认自己在找入口。」——这句留着，也许给第四章。',
-        from: 'p1',
+        text: '买料前先量三遍——这句话对家具和对计划都成立。',
+        from: 'p7',
         createdAt: t,
       },
       {
         id: uid(),
-        text: '续费类的到期日直接写进标题，比日历提醒可靠。',
+        text: '医生说的事记到纸上，手机备忘录太容易被别的东西盖住。',
         createdAt: t,
       },
     ],
@@ -402,9 +388,18 @@ export const seed = (): DB => {
 }
 
 const KEY = 'nightdesk.v1'
+/* 示例数据版本：值一变，老存档第一次打开就被新的示例覆盖（想保住自己的数据，先导出 JSON） */
+const SEED_KEY = 'nightdesk.seed'
+const SEED_VERSION = '2'
 
 export const load = (): DB => {
   try {
+    if (localStorage.getItem(SEED_KEY) !== SEED_VERSION) {
+      const fresh = seed()
+      localStorage.setItem(SEED_KEY, SEED_VERSION)
+      save(fresh)
+      return fresh
+    }
     const raw = localStorage.getItem(KEY)
     if (!raw) return seed()
     const db = JSON.parse(raw) as DB

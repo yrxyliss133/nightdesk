@@ -15,11 +15,11 @@
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| 任意桌面浏览器 | [`release/夜案-NightDesk.html`](release/夜案-NightDesk.html) | **单文件**，286 KB，双击就开，不联网、不装东西 |
+| 任意桌面浏览器 | [`release/夜案-NightDesk.html`](release/夜案-NightDesk.html) | **单文件**，289 KB，双击就开，不联网、不装东西 |
 | Windows 64 位 | [`release/夜案-绿色版-win64.zip`](release/夜案-绿色版-win64.zip) | 解压即用，无安装、不写注册表，5 MB 级 |
 | Android | [`release/夜案.apk`](release/夜案.apk) | 114 KB，WebView 壳，离线可用 |
 
-> 版本 **0.1.3**。也可以到 [Releases](../../releases) 页下载同一批文件。
+> 版本 **0.1.4**。也可以到 [Releases](../../releases) 页下载同一批文件。
 
 ## 截图
 
@@ -45,9 +45,11 @@ npm run build      # 产出 dist/index.html（单文件，双击即开）
 npm run typecheck  # 只做类型检查
 ```
 
-构建后 `dist/index.html` 是**完全内联的单文件**（约 286 KB）：不依赖网络、不依赖 Node，可以直接扔进 U 盘或手机里打开。
+构建后 `dist/index.html` 是**完全内联的单文件**（约 289 KB）：不依赖网络、不依赖 Node，可以直接扔进 U 盘或手机里打开。
 
 数据存在 `localStorage`（key: `nightdesk.v1`），设置里有导出 / 导入 JSON。
+
+首次打开会灌一套**示例数据**（工作 / 学习 / 家庭 / 健康 / 兴趣 五个领域，14 张卡、3 条碎片），和作者本人没有关系。设置里有「恢复示例数据」和导入 JSON；从旧版升级上来时，第一次打开会用这套新示例覆盖旧存档（想保住旧数据就先导出 JSON）。
 
 ---
 

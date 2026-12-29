@@ -1042,7 +1042,7 @@ export default function App() {
                 placeholder={
                   curCtxProject
                     ? `一行录入：落到「${curCtxProject.name}」，@别的项 换目标`
-                    : '一行录入：第三章开头 @夜行记 ~45m ?下周三'
+                    : '一行录入：回邮件 @客户对接 ~20m'
                 }
                 className="min-w-0 flex-1 text-[13px] text-ink placeholder:text-ink3"
               />
